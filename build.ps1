@@ -1,4 +1,4 @@
-param([string]$Jdk=$env:JAVA_HOME,[switch]$TestServer)
+param([string]$Jdk=$env:JAVA_HOME)
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 if (!$Jdk) { $Jdk=(Get-Item (Get-Command javac).Source).Directory.Parent.FullName }
@@ -20,14 +20,10 @@ $cp=(Get-ChildItem .local/libraries -Recurse -Filter *.jar).FullName -join ';'
 $classes="build/classes-$([guid]::NewGuid())"
 New-Item $classes -ItemType Directory | Out-Null
 $sources=(Get-ChildItem src -Recurse -Filter *.java).FullName
-if ($TestServer) {$sources+= (Get-ChildItem tests -Filter *.java).FullName}
 & "$Jdk/bin/javac" --release 25 -encoding UTF-8 -proc:none -cp $cp -d $classes $sources
 if ($LASTEXITCODE) {throw 'Compilation failed'}
-$output=if ($TestServer) {'.local/plugins/VanillaCasino.jar'} else {'build/VanillaCasino.jar'}
-if ($TestServer) {
-    New-Item .local/plugins -ItemType Directory -Force | Out-Null
-    (Get-Content plugin.yml -Raw).Replace('casino.Casino','casino.Smoke') | Set-Content "$classes/plugin.yml" -Encoding utf8
-} else {Copy-Item plugin.yml "$classes/plugin.yml"}
+$output='build/VanillaCasino.jar'
+Copy-Item plugin.yml "$classes/plugin.yml"
 & "$Jdk/bin/jar" --create --file $output -C $classes . pivots settings.yml
 if ($LASTEXITCODE) {throw 'Packaging failed'}
 Write-Output $output

@@ -4,3 +4,11 @@ __pycache__/
 *.class
 *.zip
 *.jar
+/reports/
+/tests/
+/AUDIT.md
+/BALANCE.md
+/check.py
+/commands.md
+/previews/*
+!/previews/all.png
