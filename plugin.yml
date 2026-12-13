@@ -1,0 +1,14 @@
+name: VanillaCasino
+version: '1.0.0'
+main: casino.Casino
+api-version: '26.3'
+description: Игровые устройства Vanilla Casino
+commands:
+  casino:
+    description: Статистика и управление Vanilla Casino
+permissions:
+  vanillacasino.admin:
+    default: op
+
+
+
