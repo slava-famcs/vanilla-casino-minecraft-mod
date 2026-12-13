@@ -57,6 +57,9 @@ final class Scene {
         var p=new Vector3f(pivots.get(key));
         var rot=new Quaternionf();
         Round.pose(key,p,rot,resting,round);
+        // The client appends a Y half-turn when rendering an ItemDisplay.
+        // Cancel it in item space, leaving the animated pivot and machine yaw intact.
+        rot.rotateY(-(float)Math.PI);
         var yaw=new Quaternionf().rotateY((float)machine.angle());
         var scale=new Vector3f(device.sx,device.sy,device.sz);
         p.add((float)device.ox-8,0,(float)device.oz-8).mul(scale).div(16).rotate(yaw);
